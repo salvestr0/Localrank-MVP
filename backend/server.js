@@ -1,0 +1,26 @@
+import express from 'express';
+import cors from 'cors';
+import './db.js';
+import { authRouter, auth } from './routes/auth.js';
+import { businessesRouter } from './routes/businesses.js';
+import { keywordsRouter } from './routes/keywords.js';
+import { scansRouter } from './routes/scans.js';
+import { competitorsRouter } from './routes/competitors.js';
+import { reportsRouter } from './routes/reports.js';
+import { recommendationsRouter } from './routes/recommendations.js';
+
+const app = express();
+const PORT = process.env.PORT || 4000;
+app.use(cors({ origin: ['http://localhost:5173','http://127.0.0.1:5173'] }));
+app.use(express.json());
+app.get('/api/health', (_,res)=>res.json({ ok:true, service:'LokalLens API' }));
+app.use('/api/auth',authRouter);
+app.get('/api/me',auth,(req,res)=>res.json(req.user));
+app.use('/api/businesses',businessesRouter);
+app.use('/api/keywords',keywordsRouter);
+app.use('/api/scans',scansRouter);
+app.use('/api/competitors',competitorsRouter);
+app.use('/api/reports',reportsRouter);
+app.use('/api/recommendations',recommendationsRouter);
+app.use((err,req,res,next)=>{ console.error(err); res.status(500).json({ error:'Something went wrong. Please try again.' }); });
+app.listen(PORT,()=>console.log(`LokalLens API ready at http://localhost:${PORT}`));

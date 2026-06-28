@@ -1,0 +1,18 @@
+import { useContext, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, LockKeyhole, Mail, Sparkles } from 'lucide-react';
+import { AppContext } from '../App';
+import { api,setToken } from '../api';
+import Logo from '../components/Logo';
+
+export default function Login(){
+  const [register,setRegister]=useState(false),[show,setShow]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
+  const [form,setForm]=useState({name:'',email:'demo@localranksea.com',password:'demo123'}); const {setUser}=useContext(AppContext); const navigate=useNavigate();
+  const submit=async e=>{e.preventDefault();setBusy(true);setError('');try{const data=await api(`/auth/${register?'register':'login'}`,{method:'POST',body:form});setToken(data.token);setUser(data.user);navigate('/dashboard')}catch(e){setError(e.message)}finally{setBusy(false)}};
+  return <div className="auth-page"><div className="auth-aside"><Link to="/"><Logo dark/></Link><div className="auth-message"><span className="eyebrow">Your calm local desk</span><h1>A clearer morning for every neighbourhood business.</h1><p>Start in Kuala Lumpur, Singapore or Bangkok. More SEA cities are being prepared with care.</p><div className="auth-proof"><div><Check/><span><strong>See the streets at a glance</strong><small>No dense SEO dashboard to decode.</small></span></div><div><Check/><span><strong>Know the next small step</strong><small>Practical jobs for busy local owners.</small></span></div><div><Check/><span><strong>Share it over WhatsApp</strong><small>A report clients can open on any phone.</small></span></div></div></div><small className="auth-quote">For clinics, cafés, salons, repair teams and the agencies behind them.</small></div>
+    <div className="auth-main"><div className="auth-box"><Link className="back-link" to="/"><ArrowLeft size={16}/> Back to LokalLens</Link><div className="auth-title"><span className="auth-spark"><Sparkles/></span><h2>{register?'Create your workspace':'Welcome back'}</h2><p>{register?'Start tracking your first SEA location.':'Sign in to your local visibility workspace.'}</p></div>
+      {!register&&<button className="demo-banner" onClick={()=>setForm({...form,email:'demo@localranksea.com',password:'demo123'})}><span>DEMO</span><div><strong>Use the ready-made workspace</strong><small>demo@localranksea.com · demo123</small></div><ArrowRight size={18}/></button>}
+      <form onSubmit={submit}>{register&&<label>Full name<input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Aisha Tan" required/></label>}<label>Email address<div className="input-icon"><Mail/><input type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/></div></label><label>Password<div className="input-icon"><LockKeyhole/><input type={show?'text':'password'} value={form.password} onChange={e=>setForm({...form,password:e.target.value})} required/><button type="button" onClick={()=>setShow(!show)}>{show?<EyeOff/>:<Eye/>}</button></div></label>{error&&<div className="form-error">{error}</div>}<button className="button warm auth-submit" disabled={busy}>{busy?'Opening your local desk…':register?'Create my local desk':'Open my local desk'} <ArrowRight size={17}/></button></form>
+      <p className="auth-switch">{register?'Already have a workspace?':'New to LokalLens?'} <button onClick={()=>setRegister(!register)}>{register?'Sign in':'Create an account'}</button></p><small className="legal">By continuing, you agree to the demo terms and privacy notice.</small></div></div>
+  </div>
+}
