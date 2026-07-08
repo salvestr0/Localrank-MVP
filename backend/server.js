@@ -1,5 +1,7 @@
 import express from 'express';
 import cors from 'cors';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import './db.js';
 import { authRouter, auth } from './routes/auth.js';
 import { businessesRouter } from './routes/businesses.js';
@@ -8,6 +10,10 @@ import { scansRouter } from './routes/scans.js';
 import { competitorsRouter } from './routes/competitors.js';
 import { reportsRouter } from './routes/reports.js';
 import { recommendationsRouter } from './routes/recommendations.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const frontendDistPath = path.resolve(__dirname, '../frontend/dist');
+const frontendIndexPath = path.join(frontendDistPath, 'index.html');
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -22,5 +28,7 @@ app.use('/api/scans',scansRouter);
 app.use('/api/competitors',competitorsRouter);
 app.use('/api/reports',reportsRouter);
 app.use('/api/recommendations',recommendationsRouter);
+app.use(express.static(frontendDistPath));
+app.get(/^\/(?!api(?:\/|$)).*/, (_,res)=>res.sendFile(frontendIndexPath));
 app.use((err,req,res,next)=>{ console.error(err); res.status(500).json({ error:'Something went wrong. Please try again.' }); });
 app.listen(PORT,()=>console.log(`LokalLens API ready at http://localhost:${PORT}`));

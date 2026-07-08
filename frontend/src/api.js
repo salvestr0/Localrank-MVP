@@ -1,4 +1,4 @@
-const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:4000/api' : '/api');
 
 export function getToken() { return localStorage.getItem('lokallens_token'); }
 export function setToken(token) { token ? localStorage.setItem('lokallens_token',token) : localStorage.removeItem('lokallens_token'); }

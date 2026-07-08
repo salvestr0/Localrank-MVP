@@ -2,13 +2,20 @@
   "name": "lokallens-sea",
   "private": true,
   "version": "1.0.0",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
     "dev": "concurrently -n API,WEB -c cyan,green \"npm run dev:backend\" \"npm run dev:frontend\"",
-    "dev:backend": "npm --prefix backend run dev",
-    "dev:frontend": "npm --prefix frontend run dev",
-    "seed": "npm --prefix backend run seed",
-    "build": "npm --prefix frontend run build"
+    "dev:backend": "npm --workspace backend run dev",
+    "dev:frontend": "npm --workspace frontend run dev",
+    "seed": "npm --workspace backend run seed",
+    "build": "npm --workspace frontend run build",
+    "start": "npm --workspace backend start"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

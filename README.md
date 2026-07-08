@@ -27,19 +27,29 @@ The interface uses a guided `Set up → Understand → Improve` journey, plain-l
 - Database: SQLite via Node's built-in `node:sqlite`
 - Authentication: intentionally simple local demo token
 
-Node.js 22.5 or newer is required for `node:sqlite` (Node 24 recommended).
+Node.js 22.12 or newer is required (Node 24 recommended).
 
 ## Run locally
 
 From the repository root in PowerShell or the VS Code terminal:
 
 ```powershell
-npm.cmd run install:all
+npm.cmd install
 npm.cmd run seed
 npm.cmd run dev
 ```
 
 Open `http://localhost:5173`. The API runs at `http://localhost:4000`.
+
+To test the same production-style setup used on Render:
+
+```powershell
+npm.cmd install
+npm.cmd run build
+npm.cmd start
+```
+
+Open `http://localhost:4000`. Express serves the built frontend from `frontend/dist` and keeps API routes under `/api`.
 
 Demo account:
 
@@ -54,6 +64,18 @@ You can also run each service independently:
 npm.cmd run dev:backend
 npm.cmd run dev:frontend
 ```
+
+## Render deployment
+
+Create a Node Web Service from the repository root and use:
+
+```text
+Root Directory: leave empty
+Build Command: npm install && npm run build
+Start Command: npm start
+```
+
+The root npm workspace install includes both `backend` and `frontend`. The build command creates `frontend/dist`, and the backend serves that folder for the app while keeping `/api/*` routes available.
 
 ## Complete MVP flows
 
